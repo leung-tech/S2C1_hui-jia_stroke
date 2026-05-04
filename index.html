@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>語文探索基地 - 中二單元一 回家 字詞</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    <style>
+        body {
+            font-family: 'PingFang TC', 'Heiti TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+            background-color: #f8fafc; 
+            transition: background-color 0.5s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .kaishu { font-family: 'KaiTi', 'BiauKai', 'DFKai-SB', 'STKaiti', serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* 動畫集 */
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .pop { animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+        
+        /* 積木與標籤 */
+        .lego-block { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), inset 0 -3px 0 rgba(0,0,0,0.1); border-radius: 8px; position: relative; }
+        .badge-element { display: inline-flex; align-items: center; justify-content: center; padding: 0.35rem 1rem; border-radius: 8px; font-weight: 900; letter-spacing: 0.05em; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .badge-yin { background-color: #f1f5f9; color: #475569; border: 2px solid #cbd5e1; } 
+        .badge-xing { background-color: #e0e7ff; color: #4338ca; border: 2px solid #a5b4fc; } 
+        .badge-yi { background-color: #ecfdf5; color: #15803d; border: 2px solid #86efac; } 
+        
+        .strikethrough-red { text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 3px; }
+
+        /* 雙胞胎字按鈕 */
+        .twin-btn { transition: all 0.2s; aspect-ratio: 1/1; }
+        .twin-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.1); }
+        .twin-btn.correct { border-color: #22c55e !important; color: #166534; pointer-events: none; background-color: #dcfce7 !important; }
+        .twin-btn.wrong { border-color: #f43f5e !important; color: #9f1239; opacity: 0.5;}
+
+        /* 部首選項按鈕 */
+        .radical-opt-btn { transition: all 0.2s; }
+        .radical-opt-btn.correct { border-color: #22c55e !important; background-color: #dcfce7 !important; color: #166534; font-weight: 900; pointer-events: none; transform: scale(1.05); box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.3); }
+
+        /* 拆字顯示區 */
+        .component-block { background-color: #e0e7ff; color: #312e81; font-family: 'KaiTi', serif; font-weight: bold; border-radius: 8px; padding: 0.5rem 1.2rem; box-shadow: 0 3px 5px rgba(0,0,0,0.05), inset 0 -2px 0 rgba(67, 56, 202, 0.1); }
+
+        /* 重組句子區塊樣式 (Drag & Drop) */
+        .word-block { cursor: grab; user-select: none; transition: all 0.2s; touch-action: manipulation; }
+        @media (hover: hover) { .word-block:hover { transform: translateY(-2px); } }
+        .word-block:active { cursor: grabbing; transform: scale(0.95); }
+        .slot-box.drag-over { background-color: #e0e7ff; border-color: #6366f1; }
+        
+        .tts-btn { transition: transform 0.2s, background-color 0.2s; cursor: pointer; }
+        .tts-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col h-[100dvh] overflow-hidden" onclick="window.initAudio()">
+
+    <!-- 頂部橫向導覽列 -->
+    <div class="w-full bg-white shadow-md flex flex-col z-20 flex-shrink-0">
+        <!-- Header -->
+        <div class="p-3 lg:p-4 bg-indigo-600 text-white flex justify-between items-center w-full">
+            <h1 class="text-base lg:text-2xl font-bold tracking-wider flex items-center gap-2">
+                <span>🚀 語文探索基地</span>
+                <span class="hidden lg:inline text-indigo-300">|</span>
+                <span class="text-sm lg:text-xl text-indigo-100">中二單元一 回家</span>
+            </h1>
+            <div class="flex gap-4 items-center">
+                <button onclick="window.openSubmitModal()" class="hidden md:flex bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-1.5 rounded-lg font-bold shadow-sm transition-colors items-center gap-2 text-sm lg:text-base">
+                    📥 遞交成績
+                </button>
+                <button id="sound-toggle" onclick="window.toggleSound(event)" class="text-2xl hover:scale-110 transition-transform focus:outline-none" title="音效開關">🔊</button>
+            </div>
+        </div>
+        
+        <!-- 難度篩選器 -->
+        <div class="flex gap-2 lg:gap-4 p-2 bg-slate-100 text-sm font-bold border-b border-slate-200 justify-center overflow-x-auto whitespace-nowrap">
+            <button onclick="window.filterDifficulty('all', this)" class="diff-btn px-6 py-2 rounded-lg text-indigo-900 bg-indigo-200 shadow-sm border border-indigo-300 transition-all">全部</button>
+            <button onclick="window.filterDifficulty(1, this)" class="diff-btn px-6 py-2 rounded-lg text-slate-500 hover:bg-slate-200 border border-transparent transition-all">⭐</button>
+            <button onclick="window.filterDifficulty(2, this)" class="diff-btn px-6 py-2 rounded-lg text-slate-500 hover:bg-slate-200 border border-transparent transition-all">⭐⭐</button>
+            <button onclick="window.filterDifficulty(3, this)" class="diff-btn px-6 py-2 rounded-lg text-slate-500 hover:bg-slate-200 border border-transparent transition-all">⭐⭐⭐</button>
+        </div>
+
+        <!-- 橫向詞語列表 -->
+        <ul id="word-list" class="flex overflow-x-auto no-scrollbar p-3 gap-3 bg-white border-b border-slate-200">
+            <!-- JS 動態生成 -->
+        </ul>
+    </div>
+
+    <!-- 下方主內容區 -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-10 flex flex-col items-center relative pb-32 scroll-smooth" id="main-content">
+        
+        <!-- 頂部：星星分數與遞交按鈕 -->
+        <div class="w-full max-w-6xl flex justify-between items-center mb-6 mx-auto">
+            <div class="bg-amber-100 border-2 border-amber-300 rounded-xl px-4 py-2 shadow-sm flex items-center gap-2 md:gap-3">
+                <span class="text-xl md:text-2xl">⭐</span>
+                <span class="font-bold text-amber-800 text-base md:text-lg whitespace-nowrap">總學習點數：<span id="score-display" class="text-xl md:text-2xl ml-1 font-black text-amber-600">0</span> <span class="text-amber-700/70 text-sm md:text-base">/ <span id="max-score-display">0</span></span></span>
+            </div>
+            
+            <div class="flex gap-4 items-center">
+                <div id="combo-badge" class="hidden font-black text-white bg-gradient-to-r from-rose-500 to-orange-500 px-5 py-2 rounded-xl shadow-md transform rotate-2 z-50 text-lg border-2 border-white">
+                    🔥 <span id="combo-count">2</span> 連擊！
+                </div>
+                <!-- 手機版遞交按鈕 -->
+                <button onclick="window.openSubmitModal()" class="md:hidden bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold shadow-md transition-colors flex items-center gap-2">
+                    📥 遞交
+                </button>
+            </div>
+        </div>
+
+        <!-- 階段一：情境引入 -->
+        <div id="intro-section" class="w-full max-w-4xl mx-auto mt-4 flex flex-col items-center justify-center fade-in-up">
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 md:p-12 shadow-xl w-full flex flex-col items-center text-center relative">
+                <span class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white px-6 py-2 rounded-b-xl rounded-t-none font-bold tracking-widest shadow-md whitespace-nowrap">情境解密</span>
+                <div id="intro-visual" class="text-7xl md:text-8xl my-6 flex gap-2 justify-center flex-wrap"></div>
+                <div class="bg-slate-50 px-6 md:px-8 py-6 rounded-2xl mb-6 w-full border border-slate-200 flex items-center justify-center" id="intro-context"></div>
+                <div id="intro-question" class="text-lg md:text-xl font-bold text-indigo-800 mb-8 w-full max-w-2xl mx-auto bg-indigo-50 px-6 py-4 rounded-xl border border-indigo-100"></div>
+                <button onclick="window.revealWord()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-lg md:text-xl font-bold py-4 px-8 md:px-12 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center gap-3">
+                    🔍 揭曉答案並進入學習
+                </button>
+            </div>
+        </div>
+
+        <!-- 階段二：正式學習區 -->
+        <div id="learning-section" class="w-full flex flex-col items-center hidden fade-in-up max-w-6xl mx-auto gap-8 md:gap-12">
+            
+            <!-- 【字】 文字 -->
+            <div class="w-full flex flex-col items-center relative mt-6">
+                <!-- 標題與主要詞語朗讀按鈕 -->
+                <div class="absolute -top-5 flex justify-center items-center w-full z-10 gap-3">
+                    <span class="badge-element badge-yin text-base shadow-sm">🔡 【字】結構觀察</span>
+                    <button onclick="window.speakText(window.currentWordData.word, event)" class="tts-btn flex items-center justify-center bg-white border-2 border-indigo-200 text-indigo-700 px-3 py-1 rounded-full font-bold shadow-sm text-sm hover:bg-indigo-50 gap-1">
+                        🗣️ 讀出詞語
+                    </button>
+                </div>
+                <div id="word-display" class="flex justify-center flex-wrap gap-4 md:gap-8 bg-white p-6 md:p-8 rounded-3xl border-2 border-slate-200 shadow-sm pt-12 w-full">
+                    <!-- JS 生成 -->
+                </div>
+            </div>
+
+            <!-- 【形】 筆順與防錯 -->
+            <div class="bg-white rounded-3xl shadow-md p-6 lg:p-10 flex flex-col xl:flex-row gap-8 w-full border-2 border-indigo-100 relative mt-4">
+                <div class="absolute -top-5 flex justify-center w-full z-10 left-0">
+                    <span class="badge-element badge-xing text-base shadow-sm">✍️ 【形】拆字與防錯</span>
+                </div>
+
+                <!-- 左側：筆順 -->
+                <div class="flex flex-col items-center w-full xl:w-[350px] pt-6">
+                    <div class="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] bg-slate-50 border-2 border-slate-300 rounded-xl overflow-hidden" id="canvas-container">
+                        <div class="absolute inset-0 pointer-events-none opacity-40">
+                            <div class="w-full h-full border-b-2 border-dashed border-slate-400 absolute top-1/2 -translate-y-1/2"></div>
+                            <div class="w-full h-full border-r-2 border-dashed border-slate-400 absolute left-1/2 -translate-x-1/2"></div>
+                        </div>
+                        <div id="character-canvas" class="absolute inset-0 z-10 cursor-pointer" style="touch-action: none;"></div>
+                    </div>
+                    <div class="mt-6 flex flex-col sm:flex-row gap-3 w-full max-w-[280px] sm:max-w-full">
+                        <button onclick="window.playAnimation()" class="flex-1 py-3 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold text-base md:text-lg transition-colors">▶️ 觀察筆順</button>
+                        <button id="quiz-btn" onclick="window.startQuiz()" class="flex-1 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-bold text-base md:text-lg transition-colors flex justify-center items-center gap-2">
+                            ✍️ 測驗 <span class="bg-amber-300 text-amber-900 px-2 py-0.5 rounded text-sm shadow-sm whitespace-nowrap">⭐ +2</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右側：部首與雙胞胎字 -->
+                <div class="flex-1 w-full flex flex-col gap-8 pt-6" id="right-info-panel">
+                    
+                    <!-- 部首解碼 -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h2 class="text-lg md:text-xl font-bold text-indigo-900 flex items-center gap-2">
+                                <span class="bg-indigo-500 text-white w-6 h-6 rounded flex items-center justify-center text-sm">1</span> 找部首解密碼
+                            </h2>
+                            <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm">⭐ +2</span>
+                        </div>
+                        <div id="radical-options" class="flex gap-3 flex-wrap mb-2"></div>
+                        
+                        <!-- 拆字顯示區 -->
+                        <div class="w-full transition-all duration-300 opacity-0 hidden" id="components-section">
+                            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm">
+                                <div id="info-components" class="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100 flex-wrap"></div>
+                                <div id="char-hint-box" class="text-slate-600 font-medium text-sm md:text-base flex gap-2">
+                                    <span>💡</span><span id="char-hint-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 雙胞胎字找不同 -->
+                    <div class="bg-[#fff6f5] rounded-3xl p-5 md:p-6 border border-rose-100 flex flex-col gap-4 hidden shadow-sm" id="twins-section">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h2 class="text-lg md:text-xl font-black text-rose-900 flex items-center gap-2"><span>👯</span> 雙胞胎字找不同</h2>
+                            <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm">⭐ +3</span>
+                        </div>
+                        <p class="text-center font-bold text-rose-800/80 text-base md:text-lg mb-2">哪一個才是正確的字？</p>
+                        
+                        <div class="flex justify-center gap-6 md:gap-8" id="twin-buttons-container"></div>
+                        
+                        <div id="twin-explanation" class="hidden mt-4 bg-white rounded-2xl border border-rose-200 p-4 text-rose-900 font-bold text-sm md:text-base flex items-start md:items-center gap-3 shadow-sm mx-auto w-full max-w-md"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 【義】 綜合區 -->
+            <div class="w-full flex flex-col gap-8 relative mt-4">
+                <div class="absolute -top-5 flex justify-center w-full z-10">
+                    <span class="badge-element badge-yi text-base shadow-sm">📖 【義】應用與實戰</span>
+                </div>
+                
+                <!-- 1. 詞語小辭典 & 秘笈 -->
+                <div class="bg-white border-2 border-teal-100 rounded-3xl shadow-md w-full pt-10 pb-6 px-5 lg:px-8 flex flex-col xl:flex-row gap-8">
+                    
+                    <!-- 辭典解釋 -->
+                    <div class="flex-1 flex flex-col gap-4">
+                        <div class="flex items-center gap-2 border-b-2 border-teal-100 pb-2 flex-wrap">
+                            <h2 class="text-xl md:text-2xl font-bold text-teal-900">📚 詞語小辭典</h2>
+                            <button onclick="window.speakText(window.currentWordData.wordExplanation, event)" class="tts-btn w-8 h-8 rounded-full bg-teal-100 text-teal-700 shadow-sm flex items-center justify-center text-sm">🗣️</button>
+                            <span id="word-english" class="bg-slate-100 text-slate-600 px-2 py-1 rounded-md text-xs md:text-sm font-bold ml-2 font-mono tracking-wider shadow-sm"></span>
+                        </div>
+                        <div id="word-explanation" class="text-lg md:text-xl text-slate-700 leading-relaxed font-medium mt-2"></div>
+                        
+                        <!-- ⚡ 思考挑戰 -->
+                        <div class="mt-auto bg-amber-50 border border-amber-200 p-4 rounded-xl flex flex-col gap-3 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <span class="text-amber-700 font-bold flex items-center gap-2"><span>⚡</span> 腦力激盪 (進階思考)</span>
+                                <button onclick="window.speakText(window.currentWordData.thinkChallenge, event)" class="tts-btn w-8 h-8 rounded-full bg-amber-200 text-amber-800 shadow-sm flex items-center justify-center text-sm">🗣️</button>
+                            </div>
+                            <span id="think-challenge" class="text-amber-900 font-medium text-base md:text-lg"></span>
+                        </div>
+                    </div>
+
+                    <!-- 詞語學習秘笈 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-5 md:p-6 flex flex-col gap-5">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h2 class="text-lg md:text-xl font-black text-slate-800 flex items-center gap-2"><span>🔮</span> 詞語學習秘笈</h2>
+                        </div>
+
+                        <!-- 秘笈 1: 積木拼 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm md:text-base font-bold text-indigo-700 flex items-center gap-2"><span>🧩</span> 把字當積木拼</h3>
+                                <button onclick="window.playBlockTTS(event)" class="tts-btn w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm">🗣️</button>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center gap-2 text-lg md:text-xl font-bold flex-wrap" id="block-combine-display"></div>
+                        </div>
+
+                        <!-- 秘笈 2: 百搭公式 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm md:text-base font-bold text-emerald-700 flex items-center gap-2"><span>🧮</span> 百搭公式 (不會用錯)</h3>
+                                <button onclick="window.playFormulaTTS(event)" class="tts-btn w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm">🗣️</button>
+                            </div>
+                            <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100 flex flex-col gap-2">
+                                <div class="text-base md:text-lg font-bold text-emerald-900 tracking-wide" id="formula-pattern"></div>
+                                <div class="text-xs md:text-sm text-emerald-800 bg-white py-1 px-2 rounded font-medium" id="formula-example"></div>
+                            </div>
+                        </div>
+
+                        <!-- 秘笈 3: 地雷區 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-sm md:text-base font-bold text-rose-700 flex items-center gap-2"><span>💥</span> 地雷區 (防錯)</h3>
+                                <button onclick="window.playMinefieldTTS(event)" class="tts-btn w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shadow-sm">🗣️</button>
+                            </div>
+                            <div class="bg-white p-3 md:p-4 rounded-lg border border-rose-100 flex flex-col gap-2">
+                                <div class="flex items-center gap-2 text-base md:text-lg font-bold text-slate-400">
+                                    <span class="text-rose-500">❌</span><span id="minefield-wrong" class="strikethrough-red"></span>
+                                </div>
+                                <div class="bg-rose-50 p-2 rounded text-rose-800 font-medium text-xs md:text-sm">
+                                    ⚠️ <span id="minefield-reason"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 語義小挑戰 -->
+                <div class="w-full bg-indigo-50 border border-indigo-100 rounded-3xl p-5 lg:p-8 shadow-md flex flex-col gap-6">
+                    <h2 class="text-xl md:text-2xl font-black text-indigo-900 flex items-center gap-2">🎯 語義小挑戰</h2>
+                    
+                    <div class="flex flex-col xl:flex-row gap-6 w-full">
+                        <!-- 挑戰 A: 近義詞 -->
+                        <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200 flex flex-col relative">
+                            <div class="flex justify-between items-start md:items-center mb-4 gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1 rounded-md text-sm whitespace-nowrap">🤝 找好朋友 (近義詞)</span>
+                                    <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm whitespace-nowrap">⭐ +3</span>
+                                </div>
+                                <button onclick="window.speakText(document.getElementById('synonym-q').textContent, event)" class="tts-btn w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex-shrink-0">🗣️</button>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-5" id="synonym-q"></h3>
+                            <div class="flex flex-wrap gap-3 mt-auto" id="synonym-options"></div>
+                            <div id="synonym-msg" class="mt-3 text-center font-bold text-sm md:text-base opacity-0 transition-opacity"></div>
+                        </div>
+
+                        <!-- 挑戰 B: 情境選擇 (三選一) -->
+                        <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200 flex flex-col relative">
+                            <div class="flex justify-between items-start md:items-center mb-4 gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-md text-sm flex items-center gap-1 whitespace-nowrap"><span class="text-base">📝</span> 觀察與應用</span>
+                                    <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm whitespace-nowrap">⭐ +3</span>
+                                </div>
+                                <button onclick="window.speakText(document.getElementById('context-q').textContent, event)" class="tts-btn w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex-shrink-0">🗣️</button>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-4" id="context-q"></h3>
+                            <div class="flex flex-col gap-2 mt-auto" id="context-options"></div>
+                            <div id="context-msg" class="mt-3 text-center font-bold text-sm md:text-base opacity-0 transition-opacity"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 造句與重組 -->
+                <div class="flex flex-col lg:flex-row gap-6 w-full">
+                    <!-- 用詞造句 -->
+                    <div class="flex-1 bg-white border border-slate-200 rounded-3xl p-5 lg:p-8 shadow-md flex flex-col">
+                        <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-2 flex-wrap gap-2">
+                            <h2 class="text-lg md:text-xl font-bold text-slate-800">✍️ 實戰造句填空</h2>
+                            <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm">⭐ +5</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 md:p-5 rounded-xl border border-slate-200 text-lg md:text-xl font-medium text-slate-700 leading-relaxed mb-6" id="fill-in-sentence-display"></div>
+                        <div class="flex flex-wrap gap-3 justify-center mt-auto" id="fill-in-options"></div>
+                        <div id="fill-in-msg" class="mt-4 text-center font-bold text-sm md:text-base opacity-0 transition-opacity"></div>
+                    </div>
+
+                    <!-- 句子重組 -->
+                    <div class="flex-1 bg-white border border-slate-200 rounded-3xl p-5 lg:p-8 shadow-md flex flex-col relative">
+                        <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-2 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <h2 class="text-lg md:text-xl font-bold text-slate-800">🧩 邏輯句子重組</h2>
+                                <span class="bg-amber-300 text-amber-900 px-3 py-1 rounded-full font-bold text-sm shadow-sm">⭐ +5</span>
+                            </div>
+                            <button onclick="window.speakText(window.currentWordData.sentenceUnscramble.join(''), event)" class="tts-btn w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex-shrink-0">🗣️</button>
+                        </div>
+                        
+                        <!-- 放字用的方格區 -->
+                        <div id="drop-zone" class="min-h-[80px] bg-white flex flex-wrap gap-2 mb-4 items-center justify-center py-2"></div>
+                        <div class="text-center text-slate-400 text-xs font-bold mb-2">💡 電腦可拖拉，手機/平板請直接「點擊」下方詞語放入空格</div>
+                        
+                        <!-- 下方的詞語庫 -->
+                        <div id="word-pool" class="flex flex-wrap gap-2 justify-center mb-5 min-h-[50px]"></div>
+                        
+                        <div class="mt-auto flex justify-center gap-3">
+                            <button id="unscramble-reset-btn" onclick="window.resetUnscramble()" class="px-4 py-2 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg font-bold text-sm transition-colors">重新排列</button>
+                            <button id="unscramble-submit-btn" onclick="window.checkUnscramble()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold text-sm md:text-base shadow-sm transition-colors">提交答案</button>
+                        </div>
+                        <div id="unscramble-msg" class="mt-3 text-center font-bold text-sm md:text-base opacity-0 transition-opacity min-h-[24px]"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 遞交功課 Modal -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl w-full max-w-md transform transition-all relative">
+            <button onclick="window.closeSubmitModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
+            <h2 class="text-2xl font-black text-indigo-900 mb-6 text-center">📥 遞交學習成績</h2>
+            
+            <div class="flex flex-col gap-4">
+                <div>
+                    <label class="block text-slate-700 font-bold mb-1">功課標題</label>
+                    <input type="text" value="中二單元一 回家 字詞" disabled class="w-full bg-slate-100 border border-slate-200 text-slate-500 rounded-lg px-4 py-2 font-bold cursor-not-allowed">
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-slate-700 font-bold mb-1">班別</label>
+                        <input type="text" id="student-class" placeholder="例: 2A" class="w-full bg-white border-2 border-indigo-200 focus:border-indigo-500 rounded-lg px-4 py-2 font-bold outline-none transition">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-slate-700 font-bold mb-1">學號</label>
+                        <input type="number" id="student-num" placeholder="例: 15" class="w-full bg-white border-2 border-indigo-200 focus:border-indigo-500 rounded-lg px-4 py-2 font-bold outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-700 font-bold mb-1">姓名</label>
+                    <input type="text" id="student-name" placeholder="請輸入姓名" class="w-full bg-white border-2 border-indigo-200 focus:border-indigo-500 rounded-lg px-4 py-2 font-bold outline-none transition">
+                </div>
+                
+                <div class="mt-2 bg-amber-50 p-4 rounded-xl border border-amber-200 flex justify-between items-center">
+                    <span class="font-bold text-amber-800">獲得星星總數：</span>
+                    <span class="text-2xl font-black text-amber-600"><span id="modal-score-display">0</span> <span class="text-base text-amber-700/60">/ <span id="modal-max-score">0</span></span></span>
+                </div>
+                
+                <div class="flex gap-3 mt-4">
+                    <button onclick="window.closeSubmitModal()" class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold transition">取消</button>
+                    <button onclick="window.submitData()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition shadow-md flex justify-center items-center gap-2" id="submit-btn">
+                        📤 確認遞交
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.focusMode = false;
+        window.audioCtx = null;
+        window.soundEnabled = true;
+        window.writer = null;
+        window.globalScore = 0;
+        window.maxScore = 0;
+        
+        // 進度追蹤器
+        window.userProgress = {};
+        window.wordMaxScores = {};
+        window.currentWordIndex = 0;
+        window.currentCharIndex = 0;
+        
+        window.initAudio = function() {
+            if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (window.audioCtx.state === 'suspended') window.audioCtx.resume();
+        };
+
+        window.toggleSound = function(e) {
+            e.stopPropagation(); window.soundEnabled = !window.soundEnabled;
+            document.getElementById('sound-toggle').textContent = window.soundEnabled ? '🔊' : '🔇';
+        };
+
+        window.playSound = function(type) {
+            if (!window.soundEnabled || !window.audioCtx) return;
+            const osc = window.audioCtx.createOscillator(); const gainNode = window.audioCtx.createGain();
+            osc.connect(gainNode); gainNode.connect(window.audioCtx.destination);
+            if (type === 'correct') { 
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, window.audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, window.audioCtx.currentTime + 0.1);
+                gainNode.gain.setValueAtTime(0.1, window.audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, window.audioCtx.currentTime + 0.1);
+                osc.start(); osc.stop(window.audioCtx.currentTime + 0.1);
+            } else if (type === 'wrong') { 
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(200, window.audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, window.audioCtx.currentTime + 0.2);
+                gainNode.gain.setValueAtTime(0.1, window.audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, window.audioCtx.currentTime + 0.2);
+                osc.start(); osc.stop(window.audioCtx.currentTime + 0.2);
+            } else if (type === 'pop') { 
+                osc.type = 'sine'; osc.frequency.setValueAtTime(800, window.audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.05, window.audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, window.audioCtx.currentTime + 0.05);
+                osc.start(); osc.stop(window.audioCtx.currentTime + 0.05);
+            }
+        };
+
+        window.speakText = function(text, event) {
+            if (event) { event.stopPropagation(); event.preventDefault(); }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const cleanText = text.replace(/<[^>]*>?/gm, '').replace(/\[|\]/g, '').replace(/【|】/g, '').replace(/_/g, '什麼').replace(/❌|⚠️|✅|👯|👀|📚|📘|🧩|🧮|💥/g, ''); 
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'zh-HK'; utterance.rate = 0.85; window.speechSynthesis.speak(utterance);
+            }
+        };
+
+        window.addScore = function(points) {
+            window.globalScore += points;
+            const display = document.getElementById('score-display');
+            display.textContent = window.globalScore;
+            display.classList.add('pop'); setTimeout(() => display.classList.remove('pop'), 400);
+        };
+
+        // 完成任務並派發分數
+        window.completeTask = function(taskType, points, charIndex = null) {
+            const p = window.userProgress[window.currentWordIndex];
+            if (charIndex !== null) {
+                if (p.chars[charIndex][taskType]) return false;
+                p.chars[charIndex][taskType] = true;
+            } else {
+                if (p[taskType]) return false;
+                p[taskType] = true;
+            }
+            p.currentScore += points;
+            window.addScore(points); 
+            
+            const badge = document.getElementById(`word-badge-${window.currentWordIndex}`);
+            if (badge) {
+                const max = window.wordMaxScores[window.currentWordIndex];
+                badge.textContent = `得分: ${p.currentScore}/${max}`;
+                if (p.currentScore === max) {
+                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors bg-emerald-100 text-emerald-700";
+                } else {
+                    badge.classList.add('pop');
+                    setTimeout(() => badge.classList.remove('pop'), 300);
+                }
+            }
+            return true;
+        };
+
+        // ==========================================
+        // 全新 16組 中二單元一回家 字庫
+        // ==========================================
+        window.wordDatabase = [
+            {
+                word: "川流不息", wordEnglish: "Unending", difficulty: 1, introVisual: "🚗🛣️",
+                introContext: "路上車子一輛接一輛，像河水一樣沒有停止。",
+                introQuestion: "形容事物像水流一樣連續不斷，怎麼說？",
+                wordExplanation: "形容事物像水流一樣連續不斷。",
+                thinkChallenge: "你看過什麼地方是「川流不息」的？",
+                chars: [
+                    { char: "川", radical: "川", wrongRadicals: ["水", "三"], components: ["川"], hint: "河川。", twinGame: { correct: "川", wrong: "州", diff: "川是河川，沒有上面的點和橫。" } },
+                    { char: "流", radical: "水", wrongRadicals: ["木", "充"], components: ["氵", "充"], hint: "水(氵)在流動。", twinGame: { correct: "流", wrong: "梳", diff: "流動和水有關，是三點水(氵)。" } },
+                    { char: "不", radical: "一", wrongRadicals: ["木", "小"], components: ["一", "小"], hint: "沒有。", twinGame: { correct: "不", wrong: "下", diff: "不的兩點在兩側。" } },
+                    { char: "息", radical: "心", wrongRadicals: ["目", "自"], components: ["自", "心"], hint: "心(心)跳呼吸停止，代表停「息」。", twinGame: { correct: "息", wrong: "思", diff: "休息的息上面是自己(自)，不是田。" } }
+                ],
+                secret: {
+                    blocks: ["川", "流", "不", "息"],
+                    formula: { pattern: "[ 人群 / 車輛 ] [ 川流不息 ]", example: "例：節日裡的街道上人群川流不息。" },
+                    minefield: { wrong: "他的眼淚川流不息。", reason: "點解錯：眼淚通常用「源源不絕」，「川流不息」多用來形容路上的人群或車輛！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["源源不絕", "停滯不前", "斷斷續續"], correct: "源源不絕" },
+                    context: { options: [{text: "馬路上的車子連續不斷", emoji: "🚗🛣️"}, {text: "房間裡沒有半個人", emoji: "🏠💨"}, {text: "河水乾涸了", emoji: "🏜️💧"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["馬路上的", "車輛", "川流不息", "非常", "熱鬧"],
+                fillInGame: { sentence: "節日裡的街道上，人群____，非常熱鬧。", options: ["川流不息", "倉皇", "萎縮"], correct: "川流不息" }
+            },
+            {
+                word: "倉皇", wordEnglish: "Hasty", difficulty: 2, introVisual: "🏃‍♂️💦",
+                introContext: "他聽到警報聲，立刻慌慌張張地跑出去了。",
+                introQuestion: "形容匆忙慌張的樣子，叫什麼？",
+                wordExplanation: "匆忙慌張的樣子。",
+                thinkChallenge: "什麼情況下你會感到「倉皇」？",
+                chars: [
+                    { char: "倉", radical: "人", wrongRadicals: ["口", "君"], components: ["人", "君(變形)"], hint: "匆忙的樣子。", twinGame: { correct: "倉", wrong: "蒼", diff: "倉皇的倉上面沒有草字頭。" } },
+                    { char: "皇", radical: "白", wrongRadicals: ["王", "日"], components: ["白", "王"], hint: "倉「皇」失措。", twinGame: { correct: "皇", wrong: "星", diff: "倉皇的皇上面是白，下面是王。" } }
+                ],
+                secret: {
+                    blocks: ["倉", "皇"],
+                    formula: { pattern: "[ 倉皇 ] [ 逃跑 / 離開 ]", example: "例：小偷看到警察後倉皇逃跑。" },
+                    minefield: { wrong: "他倉皇地在公園散步。", reason: "點解錯：「倉皇」是很急迫慌張的樣子，散步是很悠閒的！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["驚慌失措", "從容不迫", "慢條斯理"], correct: "驚慌失措" },
+                    context: { options: [{text: "遇到危險慌張逃跑", emoji: "🏃‍♂️💦"}, {text: "坐在沙發上喝茶", emoji: "🛋️🍵"}, {text: "悠閒地逛街", emoji: "🛍️🚶"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["小偷", "看到", "警察", "後", "倉皇", "逃跑"],
+                fillInGame: { sentence: "敵軍被打敗後，____地逃離了戰場。", options: ["妥協", "倉皇", "渺茫"], correct: "倉皇" }
+            },
+            {
+                word: "惶惑", wordEnglish: "Anxious", difficulty: 3, introVisual: "😰❓",
+                introContext: "他在陌生的城市迷路了，心裡又害怕又不知道該怎麼辦。",
+                introQuestion: "形容驚慌且疑惑不安，怎麼說？",
+                wordExplanation: "驚慌且疑惑不安。",
+                thinkChallenge: "遇到難題感到惶惑時，你會找誰幫忙？",
+                chars: [
+                    { char: "惶", radical: "心", wrongRadicals: ["王", "皇"], components: ["忄", "皇"], hint: "心(忄)裡感到恐懼、驚「惶」。", twinGame: { correct: "惶", wrong: "煌", diff: "惶惑是一種心情，左邊是豎心旁(忄)。" } },
+                    { char: "惑", radical: "心", wrongRadicals: ["或", "戈"], components: ["或", "心"], hint: "心(心)裡不明白，感疑「惑」。", twinGame: { correct: "惑", wrong: "感", diff: "疑惑的心在下面，上面是或者的或。" } }
+                ],
+                secret: {
+                    blocks: ["惶", "惑"],
+                    formula: { pattern: "感到 [ 十分 / 萬分 ] [ 惶惑 ]", example: "例：面對突如其來的改變，他感到十分惶惑。" },
+                    minefield: { wrong: "他開心地感到惶惑。", reason: "點解錯：「惶惑」是驚慌害怕又不知所措，不可能是開心的！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["驚慌疑慮", "鎮定自若", "胸有成竹"], correct: "驚慌疑慮" },
+                    context: { options: [{text: "迷路了不知道該往哪裡走", emoji: "😰❓"}, {text: "熟練地回到自己家", emoji: "🏠🚶‍♂️"}, {text: "輕鬆地解答出問題", emoji: "✅😁"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["面對", "突如其來的", "改變", "他", "感到", "惶惑"],
+                fillInGame: { sentence: "聽到這個壞消息，大家都露出了____的表情。", options: ["惶惑", "妥協", "權威"], correct: "惶惑" }
+            },
+            {
+                word: "半晌", wordEnglish: "A while", difficulty: 2, introVisual: "⏱️😶",
+                introContext: "他呆呆地站在那裡，過了好一陣子才說話。",
+                introQuestion: "表示過了一段時間、好一會兒，可以用什麼詞？",
+                wordExplanation: "好一會兒，一段時間。（同「半响」）",
+                thinkChallenge: "如果你發呆了「半晌」，通常是在想什麼？",
+                chars: [
+                    { char: "半", radical: "十", wrongRadicals: ["一", "二"], components: ["丷", "二", "丨"], hint: "一半的意思。", twinGame: { correct: "半", wrong: "羊", diff: "一半的半上面是兩點(丷)，不是羊字頭。" } },
+                    { char: "晌", radical: "日", wrongRadicals: ["口", "向"], components: ["日", "向"], hint: "與時間(日)有關，過了一會兒。", twinGame: { correct: "晌", wrong: "響", diff: "半晌是時間(日)，聲音響亮才是音字底(響)。" } }
+                ],
+                secret: {
+                    blocks: ["半", "晌"],
+                    formula: { pattern: "沉默了 [ 半晌 ] 才 開口", example: "例：他沉默了半晌，才慢慢說出真相。" },
+                    minefield: { wrong: "我花了一秒鐘，就是半晌了。", reason: "點解錯：「半晌」表示經過了『好一會兒』，一秒鐘太短了！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["好一會兒", "一瞬間", "轉眼間"], correct: "好一會兒" },
+                    context: { options: [{text: "呆呆地看著天空過了好一陣子", emoji: "😶☁️"}, {text: "眨了一下眼睛", emoji: "😉✨"}, {text: "鐘錶秒針跳了一下", emoji: "⏱️👆"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["他", "沉默了", "半晌", "才", "慢慢", "開口"],
+                fillInGame: { sentence: "大家愣了____，才明白老師的意思。", options: ["籠罩", "半晌", "萎縮"], correct: "半晌" }
+            },
+            {
+                word: "權威", wordEnglish: "Authority", difficulty: 2, introVisual: "👨‍⚖️📚",
+                introContext: "這位醫生在醫學界非常有地位，大家都很相信他說的話。",
+                introQuestion: "形容在某個領域最有威望和地位的人或事物，叫什麼？",
+                wordExplanation: "在某種範圍內最有威望、最有地位的人或事物。",
+                thinkChallenge: "你覺得要成為一個領域的「權威」，需要具備什麼條件？",
+                chars: [
+                    { char: "權", radical: "木", wrongRadicals: ["手", "雚"], components: ["木", "雚"], hint: "本指秤錘，引申為權力、威望。", twinGame: { correct: "權", wrong: "勸", diff: "權威是名詞，左邊是木字旁。" } },
+                    { char: "威", radical: "女", wrongRadicals: ["戈", "戌"], components: ["戌", "女"], hint: "有威力，令人敬畏。", twinGame: { correct: "威", wrong: "咸", diff: "威風的威裡面有一個女字喔。" } }
+                ],
+                secret: {
+                    blocks: ["權", "威"],
+                    formula: { pattern: "[ 醫學界 / 科學界 ] 的 [ 權威 ]", example: "例：他是科學界裡著名的權威。" },
+                    minefield: { wrong: "他剛學鋼琴，是個音樂權威。", reason: "點解錯：「權威」是在該領域非常厲害、大家都信服的人，初學者絕對不會是！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["威望泰斗", "默默無聞", "無名小卒"], correct: "威望泰斗" },
+                    context: { options: [{text: "大家都很相信這位專家的話", emoji: "👨‍⚖️✅"}, {text: "沒人認識的路人", emoji: "🚶‍♂️❓"}, {text: "剛上幼兒園的小孩", emoji: "👦🖍️"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["他", "是", "科學界", "裡", "著名的", "權威"],
+                fillInGame: { sentence: "這本字典是語言學界的____，非常可靠。", options: ["權威", "妥協", "悽惻"], correct: "權威" }
+            },
+            {
+                word: "顫巍巍", wordEnglish: "Trembling", difficulty: 3, introVisual: "👵〰️",
+                introContext: "老奶奶拄著拐杖，走路搖搖晃晃的。",
+                introQuestion: "形容抖動搖晃的樣子，可以怎麼說？",
+                wordExplanation: "形容抖動搖晃的樣子。",
+                thinkChallenge: "什麼情況下人會「顫巍巍」地走路？",
+                chars: [
+                    { char: "顫", radical: "頁", wrongRadicals: ["亶", "旦"], components: ["亶", "頁"], hint: "頭(頁)部不由自主地搖動，就是「顫」抖。", twinGame: { correct: "顫", wrong: "氈", diff: "顫抖跟身體頭部有關，右邊是頁字。" } },
+                    { char: "巍", radical: "山", wrongRadicals: ["女", "鬼"], components: ["山", "魏"], hint: "像山(山)一樣高大而搖晃不穩(此處作疊字形容抖動)。", twinGame: { correct: "巍", wrong: "魏", diff: "顫巍巍的巍上面有山字頭！" } }
+                ],
+                secret: {
+                    blocks: ["顫", "巍", "巍"],
+                    formula: { pattern: "[ 顫巍巍 ] 地 [ 站起來 / 走著 ]", example: "例：老爺爺顫巍巍地拄著拐杖走著。" },
+                    minefield: { wrong: "超人顫巍巍地飛上天。", reason: "點解錯：「顫巍巍」形容軟弱、發抖搖晃的樣子，超人很強壯不會這樣！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["搖搖晃晃", "穩如泰山", "健步如飛"], correct: "搖搖晃晃" },
+                    context: { options: [{text: "老爺爺發著抖慢慢走路", emoji: "👴〰️"}, {text: "運動員飛快地衝刺", emoji: "🏃‍♂️💨"}, {text: "石像直挺挺地站著", emoji: "🗿🕴️"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["老爺爺", "顫巍巍", "地", "拄著", "拐杖"],
+                fillInGame: { sentence: "他太老了，連拿水杯的手都顯得有些____。", options: ["顫巍巍", "動盪不安", "步履"], correct: "顫巍巍" }
+            },
+            {
+                word: "步履", wordEnglish: "Steps", difficulty: 2, introVisual: "👣🚶‍♂️",
+                introContext: "他走得很慢，每一步都顯得很沉重。",
+                introQuestion: "指行走、腳步的詞語是？",
+                wordExplanation: "行走，也指腳步。",
+                thinkChallenge: "「步履蹣跚」和「步履輕盈」有什麼不同？",
+                chars: [
+                    { char: "步", radical: "止", wrongRadicals: ["少", "木"], components: ["止", "少"], hint: "腳(止)向前行走。", twinGame: { correct: "步", wrong: "涉", diff: "步字沒有三點水(氵)喔。" } },
+                    { char: "履", radical: "尸", wrongRadicals: ["足", "彳"], components: ["尸", "復(部分)"], hint: "本指鞋子，後指踐踏、行走。", twinGame: { correct: "履", wrong: "復", diff: "步履的履上面是尸字頭。" } }
+                ],
+                secret: {
+                    blocks: ["步", "履"],
+                    formula: { pattern: "[ 步履 ] 顯得 [ 沉重 / 艱難 ]", example: "例：他背著重物，步履顯得十分沉重。" },
+                    minefield: { wrong: "他的雙手步履輕盈。", reason: "點解錯：「步履」是指腳步和行走，不能用來形容手！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["腳步行走", "眼神目光", "呼吸節奏"], correct: "腳步行走" },
+                    context: { options: [{text: "老人慢慢地移動腳步", emoji: "👴👣"}, {text: "看著遠方的風景", emoji: "👀⛰️"}, {text: "聽著好聽的音樂", emoji: "👂🎶"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["他的", "步履", "顯得", "十分", "沉重"],
+                fillInGame: { sentence: "雖然很累，但他依然邁著堅定的____向前走。", options: ["步履", "權威", "妥協"], correct: "步履" }
+            },
+            {
+                word: "亦步亦趨", wordEnglish: "Follow closely", difficulty: 3, introVisual: "🦆🐥",
+                introContext: "母鴨走一步，小鴨就跟著走一步，緊緊跟在後面。",
+                introQuestion: "形容緊緊跟隨著別人，可以用什麼成語？",
+                wordExplanation: "原指學生跟著老師的腳步。後形容事事追隨或模仿別人。",
+                thinkChallenge: "學習時，什麼時候應該「亦步亦趨」，什麼時候該自己創新？",
+                chars: [
+                    { char: "亦", radical: "亠", wrongRadicals: ["火", "水"], components: ["亠", "亅", "八"], hint: "也是、也。", twinGame: { correct: "亦", wrong: "赤", diff: "亦步亦趨的亦上面沒有土字喔。" } },
+                    { char: "步", radical: "止", wrongRadicals: ["少", "木"], components: ["止", "少"], hint: "腳步。", twinGame: { correct: "步", wrong: "少", diff: "步字上面是止。" } },
+                    { char: "趨", radical: "走", wrongRadicals: ["辵", "芻"], components: ["走", "芻"], hint: "趕快走(走)過去。", twinGame: { correct: "趨", wrong: "皺", diff: "趨勢的趨是走字旁，不是皮字旁(皺)。" } }
+                ],
+                secret: {
+                    blocks: ["亦", "步", "亦", "趨"],
+                    formula: { pattern: "[ 亦步亦趨 ] 地 跟著", example: "例：小狗亦步亦趨地跟在主人後面。" },
+                    minefield: { wrong: "他亦步亦趨地自己一個人走。", reason: "點解錯：「亦步亦趨」必須是『跟著別人』，自己走不能用這個詞！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["緊緊追隨", "獨樹一幟", "背道而馳"], correct: "緊緊追隨" },
+                    context: { options: [{text: "小狗緊緊跟在主人的腳邊", emoji: "🐶🚶‍♂️"}, {text: "自己發明新的遊戲", emoji: "💡🎮"}, {text: "往完全相反的方向走", emoji: "⬅️🏃‍♂️"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["小狗", "亦步亦趨", "地", "跟在", "主人", "後面"],
+                fillInGame: { sentence: "在學習初期，我們通常會____地模仿老師的動作。", options: ["亦步亦趨", "半晌", "籠罩"], correct: "亦步亦趨" }
+            },
+            {
+                word: "窸窸窣窣", wordEnglish: "Rustling", difficulty: 3, introVisual: "🍂🐭",
+                introContext: "晚上的草叢裡發出細小細碎的聲音，不知道是不是有小老鼠。",
+                introQuestion: "形容摩擦發出的細碎聲音，怎麼說？",
+                wordExplanation: "擬聲詞。形容細小的摩擦聲音。",
+                thinkChallenge: "晚上睡覺時，聽到「窸窸窣窣」的聲音你會怎麼想？",
+                chars: [
+                    { char: "窸", radical: "穴", wrongRadicals: ["悉", "心"], components: ["穴", "悉"], hint: "在洞穴(穴)裡發出的微小聲音。", twinGame: { correct: "窸", wrong: "悉", diff: "這是一個聲音詞，上面有穴字頭。" } },
+                    { char: "窣", radical: "穴", wrongRadicals: ["卒", "十"], components: ["穴", "卒"], hint: "細微的摩擦聲。", twinGame: { correct: "窣", wrong: "碎", diff: "窣上面是穴字頭，不是石字旁。" } }
+                ],
+                secret: {
+                    blocks: ["窸", "窸", "窣", "窣"],
+                    formula: { pattern: "發出 [ 窸窸窣窣 ] 的聲音", example: "例：草叢裡傳來窸窸窣窣的聲音。" },
+                    minefield: { wrong: "雷聲窸窸窣窣地響著。", reason: "點解錯：雷聲非常巨大，「窸窸窣窣」只能形容非常微小、細碎的摩擦聲！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["細碎聲響", "震耳欲聾", "鴉雀無聲"], correct: "細碎聲響" },
+                    context: { options: [{text: "老鼠走過落葉發出的微小聲音", emoji: "🐭🍂"}, {text: "巨大的爆炸聲", emoji: "💥💣"}, {text: "完全沒有任何聲音", emoji: "🤫🔇"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["草叢裡", "傳來", "窸窸窣窣", "的", "聲音"],
+                fillInGame: { sentence: "黑暗中，角落裡傳來____的聲響，讓人有些害怕。", options: ["窸窸窣窣", "動盪不安", "川流不息"], correct: "窸窸窣窣" }
+            },
+            {
+                word: "動盪不安", wordEnglish: "Unstable", difficulty: 2, introVisual: "🌪️😟",
+                introContext: "那個國家正在發生戰爭，人民的生活很不平靜，充滿變化。",
+                introQuestion: "形容局勢不穩定，社會不平靜，叫什麼？",
+                wordExplanation: "形容局勢不穩定，社會不平靜。",
+                thinkChallenge: "在「動盪不安」的環境中，最重要的是什麼？",
+                chars: [
+                    { char: "動", radical: "力", wrongRadicals: ["重", "雲"], components: ["重", "力"], hint: "用力(力)改變位置。", twinGame: { correct: "動", wrong: "懂", diff: "行動要用力，右邊是力。" } },
+                    { char: "盪", radical: "皿", wrongRadicals: ["水", "湯"], components: ["湯", "皿"], hint: "像盤子(皿)裡的水在搖晃。", twinGame: { correct: "盪", wrong: "蕩", diff: "動盪不安的盪下面是皿字底。" } },
+                    { char: "安", radical: "宀", wrongRadicals: ["女", "木"], components: ["宀", "女"], hint: "屋內(宀)有女子(女)，代表平靜安全。", twinGame: { correct: "安", wrong: "字", diff: "安全是屋內有女，不是有子。" } }
+                ],
+                secret: {
+                    blocks: ["動", "盪", "不", "安"],
+                    formula: { pattern: "社會 局勢 [ 動盪不安 ]", example: "例：戰爭讓這個國家動盪不安。" },
+                    minefield: { wrong: "湖面非常平靜，動盪不安。", reason: "點解錯：平靜和動盪不安是完全相反的意思！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["動亂不寧", "國泰民安", "風平浪靜"], correct: "動亂不寧" },
+                    context: { options: [{text: "國家發生戰爭大家都很害怕", emoji: "⚔️😱"}, {text: "每天都能安心上學", emoji: "🎒😊"}, {text: "海面上沒有一點波浪", emoji: "🌊😌"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["戰爭", "讓", "這個", "國家", "動盪不安"],
+                fillInGame: { sentence: "處於____的時代，人民最渴望的就是和平。", options: ["動盪不安", "凹凸不平", "萎縮"], correct: "動盪不安" }
+            },
+            {
+                word: "凹凸不平", wordEnglish: "Bumpy", difficulty: 2, introVisual: "🪨🚵‍♂️",
+                introContext: "這條泥巴路有很多坑洞和突起的小石頭，騎車很顛簸。",
+                introQuestion: "形容表面高低不平的樣子，怎麼說？",
+                wordExplanation: "形容物體表面高低不平。",
+                thinkChallenge: "在「凹凸不平」的路上騎腳踏車要注意什麼？",
+                chars: [
+                    { char: "凹", radical: "凵", wrongRadicals: ["口", "一"], components: ["凹"], hint: "像一個坑洞的形狀。", twinGame: { correct: "凹", wrong: "凸", diff: "凹是陷下去的，凸是突出來的！" } },
+                    { char: "凸", radical: "凵", wrongRadicals: ["口", "一"], components: ["凸"], hint: "像一塊石頭突起的形狀。", twinGame: { correct: "凸", wrong: "凹", diff: "凸是突出來的喔！" } },
+                    { char: "平", radical: "干", wrongRadicals: ["一", "十"], components: ["干", "一"], hint: "沒有高低起伏。", twinGame: { correct: "平", wrong: "半", diff: "平坦的平沒有那一豎出頭。" } }
+                ],
+                secret: {
+                    blocks: ["凹", "凸", "不", "平"],
+                    formula: { pattern: "[ 路面 / 表面 ] [ 凹凸不平 ]", example: "例：這條山路凹凸不平，很難走。" },
+                    minefield: { wrong: "鏡子的表面凹凸不平。", reason: "點解錯：鏡子必須是非常平滑的，不可能凹凸不平！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["崎嶇不平", "平滑如鏡", "坦蕩如砥"], correct: "崎嶇不平" },
+                    context: { options: [{text: "充滿石頭和水坑的山路", emoji: "🪨🚵‍♂️"}, {text: "光滑的溜冰場", emoji: "⛸️✨"}, {text: "平坦的柏油路", emoji: "🛣️🚶"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["這條", "山路", "凹凸不平", "很難", "走"],
+                fillInGame: { sentence: "月球表面布滿了隕石坑，顯得____。", options: ["凹凸不平", "亦步亦趨", "惶惑"], correct: "凹凸不平" }
+            },
+            {
+                word: "悽惻", wordEnglish: "Sorrowful", difficulty: 3, introVisual: "😭💔",
+                introContext: "聽到這個悲傷的故事，他的心裡感到非常難過和同情。",
+                introQuestion: "形容悲傷哀痛的心情，可以用哪個詞？",
+                wordExplanation: "悲傷哀痛。",
+                thinkChallenge: "聽到什麼樣的音樂會讓你感到「悽惻」？",
+                chars: [
+                    { char: "悽", radical: "心", wrongRadicals: ["妻", "女"], components: ["忄", "妻"], hint: "心(忄)裡感到悲痛可憐，就是「悽」涼。", twinGame: { correct: "悽", wrong: "妻", diff: "悽惻是一種心理感受，左邊要有豎心旁。" } },
+                    { char: "惻", radical: "心", wrongRadicals: ["則", "刀"], components: ["忄", "則"], hint: "心(忄)裡感到悲痛同情。", twinGame: { correct: "惻", wrong: "測", diff: "悲傷同情是心理，所以是豎心旁，不是三點水(測量)。" } }
+                ],
+                secret: {
+                    blocks: ["悽", "惻"],
+                    formula: { pattern: "感到 [ 十分 / 非常 ] [ 悽惻 ]", example: "例：聽到這個消息，他感到十分悽惻。" },
+                    minefield: { wrong: "聽到中大獎的消息，我感到十分悽惻。", reason: "點解錯：中大獎很開心，不該用悲傷哀痛的「悽惻」來形容！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["悲痛哀傷", "歡天喜地", "興高采烈"], correct: "悲痛哀傷" },
+                    context: { options: [{text: "聽到感人的悲劇故事留下眼淚", emoji: "😭📖"}, {text: "參加好朋友的生日派對", emoji: "🎂🥳"}, {text: "在遊樂園開心地玩耍", emoji: "🎢😁"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["聽到", "這個", "消息", "他", "感到", "十分", "悽惻"],
+                fillInGame: { sentence: "那首曲子旋律哀怨，聽起來令人十分____。", options: ["悽惻", "渺茫", "權威"], correct: "悽惻" }
+            },
+            {
+                word: "萎縮", wordEnglish: "Shrink", difficulty: 2, introVisual: "🥀📉",
+                introContext: "很久沒有澆水，這棵植物的葉子都縮小乾枯了。",
+                introQuestion: "形容植物乾枯縮小，或是事物衰退變小，叫什麼？",
+                wordExplanation: "乾枯縮小；也指身體器官或經濟事物衰退變小。",
+                thinkChallenge: "除了植物，有什麼東西也會「萎縮」？（比如：肌肉、經濟）",
+                chars: [
+                    { char: "萎", radical: "艸", wrongRadicals: ["委", "木"], components: ["艹", "委"], hint: "草木(艹)枯黃凋謝。", twinGame: { correct: "萎", wrong: "委", diff: "萎縮跟植物枯萎有關，上面是草字頭(艹)。" } },
+                    { char: "縮", radical: "糸", wrongRadicals: ["宿", "宀"], components: ["糹", "宿"], hint: "像絲線(糹)一樣收緊變短。", twinGame: { correct: "縮", wrong: "宿", diff: "縮小要收緊，左邊有絞絲旁(糹)。" } }
+                ],
+                secret: {
+                    blocks: ["萎", "縮"],
+                    formula: { pattern: "[ 肌肉 / 經濟 ] [ 萎縮 ]", example: "例：缺水讓這棵植物逐漸萎縮。" },
+                    minefield: { wrong: "他的身高不斷地萎縮長高了。", reason: "點解錯：「萎縮」是變小或衰退，不會長高的！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["乾枯縮小", "蓬勃發展", "茁壯成長"], correct: "乾枯縮小" },
+                    context: { options: [{text: "植物缺水後葉子變小變乾", emoji: "🥀🏜️"}, {text: "種子長成了一棵大樹", emoji: "🌱🌳"}, {text: "國家經濟越來越好", emoji: "💰📈"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["缺水", "讓", "這棵", "植物", "逐漸", "萎縮"],
+                fillInGame: { sentence: "因為長期不運動，他的肌肉有些____了。", options: ["萎縮", "籠罩", "倉皇"], correct: "萎縮" }
+            },
+            {
+                word: "籠罩", wordEnglish: "Envelop", difficulty: 2, introVisual: "🌫️🏙️",
+                introContext: "早晨的霧很大，把整座城市都包圍起來了。",
+                introQuestion: "形容像籠子一樣罩在上面，廣泛覆蓋，怎麼說？",
+                wordExplanation: "廣泛覆蓋；像籠子一樣罩在上面。",
+                thinkChallenge: "當整個天空被烏雲「籠罩」時，你會有什麼感覺？",
+                chars: [
+                    { char: "籠", radical: "竹", wrongRadicals: ["龍", "木"], components: ["⺮", "龍"], hint: "用竹子(⺮)編成的器具。", twinGame: { correct: "籠", wrong: "龍", diff: "籠子是竹子做的，上面有竹字頭。" } },
+                    { char: "罩", radical: "网", wrongRadicals: ["卓", "十"], components: ["罒", "卓"], hint: "像網子(罒)一樣覆蓋在上面。", twinGame: { correct: "罩", wrong: "桌", diff: "籠罩像網子一樣，上面有網字頭(罒)。" } }
+                ],
+                secret: {
+                    blocks: ["籠", "罩"],
+                    formula: { pattern: "[ 烏雲 / 霧氣 ] [ 籠罩 ]", example: "例：清晨的霧氣籠罩著整座森林。" },
+                    minefield: { wrong: "我的口袋被大霧籠罩了。", reason: "點解錯：「籠罩」通常形容較大的範圍（如天空、森林），口袋太小了！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["覆蓋包圍", "暴露無遺", "晴空萬里"], correct: "覆蓋包圍" },
+                    context: { options: [{text: "大霧把整座山都包圍了", emoji: "🌫️⛰️"}, {text: "天上沒有半朵雲", emoji: "☀️🌤️"}, {text: "祕密被大家發現了", emoji: "😲📢"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["清晨的", "霧氣", "籠罩著", "整座", "森林"],
+                fillInGame: { sentence: "考試即將到來，教室裡____著緊張的氣氛。", options: ["籠罩", "萎縮", "妥協"], correct: "籠罩" }
+            },
+            {
+                word: "妥協", wordEnglish: "Compromise", difficulty: 2, introVisual: "🤝🏳️",
+                introContext: "為了讓事情順利解決，雙方都退讓了一步，達成協議。",
+                introQuestion: "放棄自己的部分堅持，以求和解，稱為什麼？",
+                wordExplanation: "放棄自己的部分堅持，以求和解或解決問題。",
+                thinkChallenge: "在團隊合作中，什麼時候需要「妥協」？",
+                chars: [
+                    { char: "妥", radical: "女", wrongRadicals: ["爪", "木"], components: ["爫", "女"], hint: "事情安頓得很好，女(女)子安坐。", twinGame: { correct: "妥", wrong: "受", diff: "妥協的妥下面是女字。" } },
+                    { char: "協", radical: "十", wrongRadicals: ["辦", "力"], components: ["十", "办(右邊三個力)"], hint: "大家(十)一起出力(力)，共同合作。", twinGame: { correct: "協", wrong: "脅", diff: "妥協需要大家一起出力，右邊是三個力。" } }
+                ],
+                secret: {
+                    blocks: ["妥", "協"],
+                    formula: { pattern: "互相 [ 妥協 ] / 絕不 [ 妥協 ]", example: "例：為了合作，他們決定互相妥協。" },
+                    minefield: { wrong: "他非常堅持己見，完全妥協了。", reason: "點解錯：堅持就不會妥協！這兩句是矛盾的。" }
+                },
+                semanticGames: {
+                    synonym: { options: ["退讓和解", "堅持到底", "寧死不屈"], correct: "退讓和解" },
+                    context: { options: [{text: "為了合作兩邊都退讓一步", emoji: "🤝😊"}, {text: "絕對不改變自己的想法", emoji: "🙅‍♂️😤"}, {text: "為了尊嚴不肯屈服", emoji: "🛡️😡"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["為了", "合作", "他們", "決定", "互相", "妥協"],
+                fillInGame: { sentence: "在原則問題上，我們絕對不能向壞人____。", options: ["妥協", "惶惑", "步履"], correct: "妥協" }
+            },
+            {
+                word: "渺茫", wordEnglish: "Vague", difficulty: 3, introVisual: "🌫️🔭",
+                introContext: "在大海上尋找一枚掉落的戒指，希望非常非常小。",
+                introQuestion: "形容距離遙遠看不清楚，或希望非常微小，怎麼說？",
+                wordExplanation: "距離遙遠看不清楚；也形容希望微小，沒有把握。",
+                thinkChallenge: "當成功機會「渺茫」時，你會放棄還是繼續試試看？",
+                chars: [
+                    { char: "渺", radical: "水", wrongRadicals: ["目", "少"], components: ["氵", "眇"], hint: "水(氵)面廣闊，看過去很微小看不清。", twinGame: { correct: "渺", wrong: "秒", diff: "渺茫和水面或空間有關，左邊是三點水(氵)。" } },
+                    { char: "茫", radical: "艸", wrongRadicals: ["水", "亡"], components: ["艹", "汪(變形)"], hint: "草(艹)地或水面廣闊看不清。", twinGame: { correct: "茫", wrong: "忙", diff: "渺茫的茫上面有草字頭(艹)。" } }
+                ],
+                secret: {
+                    blocks: ["渺", "茫"],
+                    formula: { pattern: "[ 希望 / 前途 ] [ 渺茫 ]", example: "例：雖然希望渺茫，他也不願意放棄。" },
+                    minefield: { wrong: "這次考試太簡單了，我及格的機會很渺茫。", reason: "點解錯：簡單的話及格機會就很大，「渺茫」是形容幾乎不可能！" }
+                },
+                semanticGames: {
+                    synonym: { options: ["微乎其微", "十拿九穩", "希望無窮"], correct: "微乎其微" },
+                    context: { options: [{text: "在沙漠裡找到一顆特定沙子的機會", emoji: "🏜️🔍"}, {text: "只要努力就一定能成功", emoji: "💪✅"}, {text: "很有把握能拿第一名", emoji: "🏆😎"}], correctIndex: 0 }
+                },
+                sentenceUnscramble: ["雖然", "希望", "渺茫", "他", "也不", "願意", "放棄"],
+                fillInGame: { sentence: "因為準備不足，這次比賽獲勝的機會十分____。", options: ["渺茫", "悽惻", "川流不息"], correct: "渺茫" }
+            }
+        ];
+
+        window.onload = function() {
+            // 初始化進度追蹤
+            window.wordDatabase.forEach((data, index) => {
+                let max = 0;
+                let charProgress = [];
+                data.chars.forEach(c => {
+                    max += 4; // radical (2) + write (2)
+                    let hasTwin = !!c.twinGame;
+                    if (hasTwin) max += 3;
+                    charProgress.push({ radical: false, write: false, twin: false, hasTwin: hasTwin });
+                });
+                max += 16; // synonym(3) + context(3) + fillin(5) + unscramble(5)
+                window.wordMaxScores[index] = max;
+                window.userProgress[index] = {
+                    chars: charProgress,
+                    synonym: false,
+                    context: false,
+                    fillin: false,
+                    unscramble: false,
+                    currentScore: 0
+                };
+            });
+
+            // 計算滿分
+            window.maxScore = Object.values(window.wordMaxScores).reduce((a, b) => a + b, 0);
+            document.getElementById('max-score-display').textContent = window.maxScore;
+            document.getElementById('modal-max-score').textContent = window.maxScore;
+
+            window.renderWordList('all');
+            if(document.getElementById('word-list').querySelector('button')) {
+                document.getElementById('word-list').querySelector('button').click();
+            }
+        };
+
+        // --- 左側清單渲染 (加入分數與完成狀態) ---
+        window.renderWordList = function(level) {
+            const list = document.getElementById('word-list');
+            list.innerHTML = '';
+            window.wordDatabase.forEach((data, index) => {
+                if (level === 'all' || data.difficulty === level) {
+                    const li = document.createElement('li');
+                    li.className = "flex-shrink-0";
+                    
+                    const progress = window.userProgress[index];
+                    const max = window.wordMaxScores[index];
+                    const isComplete = progress.currentScore === max;
+                    const badgeClass = isComplete ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600';
+                    const activeClass = index === window.currentWordIndex ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300';
+                    
+                    // 用 Array.from 取代字串切割以防止 Emoji 變亂碼
+                    const visualEmoji = Array.from(data.introVisual)[0];
+
+                    li.innerHTML = `
+                        <button onclick="window.selectWord(${index}, this)" class="w-56 text-left px-4 py-3 rounded-xl border-2 ${activeClass} shadow-sm transition-all flex items-center gap-3">
+                            <span class="text-3xl">${visualEmoji}</span>
+                            <div class="flex-1 overflow-hidden">
+                                <div class="font-bold text-lg text-slate-800 truncate">${data.word}</div>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <div class="text-xs text-amber-500">${'⭐'.repeat(data.difficulty)}</div>
+                                    <div id="word-badge-${index}" class="text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors ${badgeClass}">得分: ${progress.currentScore}/${max}</div>
+                                </div>
+                            </div>
+                        </button>`;
+                    list.appendChild(li);
+                }
+            });
+        };
+
+        window.filterDifficulty = function(level, btnElem) {
+            window.playSound('pop'); window.currentFilter = level;
+            document.querySelectorAll('.diff-btn').forEach(b => b.className = "diff-btn px-6 py-2 rounded-lg text-slate-500 hover:bg-slate-200 border border-transparent transition-all whitespace-nowrap");
+            btnElem.className = "diff-btn px-6 py-2 rounded-lg text-indigo-900 bg-indigo-200 shadow-sm border border-indigo-300 transition-all whitespace-nowrap";
+            window.renderWordList(level);
+        };
+
+        window.selectWord = function(index, btnElem) {
+            window.playSound('pop');
+            window.currentWordIndex = index;
+            document.querySelectorAll('#word-list button').forEach(b => {
+                b.classList.remove('border-indigo-500', 'bg-indigo-50');
+                b.classList.add('border-slate-200');
+            });
+            btnElem.classList.remove('border-slate-200');
+            btnElem.classList.add('border-indigo-500', 'bg-indigo-50');
+            
+            window.currentWordData = window.wordDatabase[index];
+            document.getElementById('intro-section').classList.remove('hidden');
+            document.getElementById('learning-section').classList.add('hidden');
+            
+            document.getElementById('intro-visual').textContent = window.currentWordData.introVisual;
+            document.getElementById('intro-context').innerHTML = `<span class="text-2xl mr-2">📖</span><p class="text-lg md:text-xl font-medium text-slate-700">${window.currentWordData.introContext}</p>`;
+            document.getElementById('intro-question').innerHTML = `<span class="text-2xl text-indigo-500 mr-2">❓</span><span>${window.currentWordData.introQuestion}</span>`;
+            
+            document.getElementById('main-content').scrollTop = 0;
+        };
+
+        window.revealWord = function() {
+            window.playSound('pop');
+            document.getElementById('intro-section').classList.add('hidden');
+            document.getElementById('learning-section').classList.remove('hidden');
+            
+            // 渲染全字
+            const display = document.getElementById('word-display'); display.innerHTML = '';
+            window.currentWordData.chars.forEach((charData, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "flex flex-col items-center cursor-pointer p-4 rounded-2xl hover:bg-indigo-50 transition-colors border-2 border-transparent focus:outline-none w-28 md:w-32";
+                btn.onclick = () => window.loadCharacter(idx, btn);
+                btn.innerHTML = `<span class="text-7xl md:text-8xl kaishu text-slate-800">${charData.char}</span>`;
+                display.appendChild(btn);
+            });
+
+            // 字典與思考區
+            document.getElementById('word-english').textContent = `ENG: ${window.currentWordData.wordEnglish}`;
+            document.getElementById('word-explanation').innerHTML = window.currentWordData.wordExplanation;
+            document.getElementById('think-challenge').innerHTML = window.currentWordData.thinkChallenge;
+
+            window.renderSecretGuide();
+            window.initSemanticGames();
+            window.initSentenceGames();
+
+            if(display.firstChild) display.firstChild.click();
+        };
+
+        // --- 字形防呆邏輯 ---
+        window.loadCharacter = function(charIndex, element) {
+            window.playSound('pop');
+            window.currentCharIndex = charIndex;
+            const pChar = window.userProgress[window.currentWordIndex].chars[charIndex];
+
+            const siblings = element.parentElement.children;
+            for(let s of siblings) s.classList.remove('border-indigo-300', 'bg-indigo-50', 'shadow-inner');
+            element.classList.add('border-indigo-300', 'bg-indigo-50', 'shadow-inner');
+            window.currentCharData = window.currentWordData.chars[charIndex];
+
+            const canvas = document.getElementById('character-canvas'); canvas.innerHTML = '';
+            window.writer = HanziWriter.create('character-canvas', window.currentCharData.char, {
+                width: canvas.clientWidth || 280, height: canvas.clientHeight || 280, 
+                padding: 15, strokeAnimationSpeed: 1, delayBetweenStrokes: 100, 
+                strokeColor: '#1e293b', radicalColor: '#4f46e5', showOutline: true, outlineColor: '#e2e8f0',
+                drawingWidth: 20, showHintAfterMisses: 1, hintAnimationSpeed: 0.3 
+            });
+
+            const quizBtn = document.getElementById('quiz-btn');
+            if (pChar.write) {
+                quizBtn.innerHTML = '✅ 已完成';
+                quizBtn.className = 'flex-1 py-3 bg-emerald-500 text-white rounded-lg font-bold text-base md:text-lg cursor-default';
+                quizBtn.onclick = null;
+            } else {
+                quizBtn.innerHTML = '✍️ 測驗 <span class="bg-amber-300 text-amber-900 px-2 py-0.5 rounded text-sm shadow-sm whitespace-nowrap">⭐ +2</span>';
+                quizBtn.className = 'flex-1 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-bold text-base md:text-lg transition-colors flex justify-center items-center gap-2';
+                quizBtn.onclick = window.startQuiz;
+            }
+
+            document.getElementById('components-section').classList.add('hidden', 'opacity-0');
+            document.getElementById('twins-section').classList.add('hidden'); 
+            document.getElementById('char-hint-box').classList.add('hidden');
+            
+            const radicalOptions = document.getElementById('radical-options'); radicalOptions.innerHTML = '';
+            let options = [window.currentCharData.radical, ...window.currentCharData.wrongRadicals].sort(() => Math.random() - 0.5);
+            options.forEach(rad => {
+                const btn = document.createElement('button');
+                btn.textContent = rad;
+                
+                if (pChar.radical) {
+                    if (rad === window.currentCharData.radical) {
+                        btn.className = "radical-opt-btn text-3xl kaishu font-bold bg-emerald-100 border-2 border-emerald-500 text-emerald-700 rounded-xl px-6 py-4 shadow-sm w-20 h-20 flex items-center justify-center cursor-default transform scale-105";
+                    } else {
+                        btn.className = "radical-opt-btn text-3xl kaishu font-bold bg-white border-2 border-indigo-200 text-indigo-700 rounded-xl px-6 py-4 shadow-sm w-20 h-20 flex items-center justify-center opacity-40 pointer-events-none";
+                    }
+                } else {
+                    btn.className = "radical-opt-btn text-3xl kaishu font-bold bg-white border-2 border-indigo-200 text-indigo-700 rounded-xl px-6 py-4 shadow-sm hover:bg-indigo-50 hover:border-indigo-400 focus:outline-none w-20 h-20 flex items-center justify-center";
+                    btn.onclick = () => window.checkRadical(rad, window.currentCharData.radical, btn);
+                }
+                radicalOptions.appendChild(btn);
+            });
+            document.getElementById('char-hint-text').textContent = window.currentCharData.hint;
+
+            if (pChar.radical) {
+                const compSection = document.getElementById('components-section'); 
+                compSection.classList.remove('hidden', 'opacity-0');
+                
+                const compContainer = document.getElementById('info-components'); compContainer.innerHTML = '';
+                window.currentCharData.components.forEach((comp, idx) => {
+                    compContainer.innerHTML += `<span class="text-4xl component-block">${comp}</span>`;
+                    if(idx < window.currentCharData.components.length - 1) compContainer.innerHTML += `<span class="text-3xl text-indigo-300 font-black px-2">+</span>`;
+                });
+                document.getElementById('char-hint-box').classList.remove('hidden');
+
+                if(window.currentCharData.twinGame) { window.renderTwinGame(window.currentCharData.twinGame); }
+            }
+        };
+
+        window.checkRadical = function(selected, correct, btn) {
+            if (selected === correct) {
+                if (window.completeTask('radical', 2, window.currentCharIndex)) {
+                    window.playSound('correct');
+                    btn.classList.add('correct');
+                    Array.from(btn.parentElement.children).forEach(child => { if(child !== btn) {child.style.opacity = '0.4'; child.style.pointerEvents = 'none';} });
+                    
+                    const compSection = document.getElementById('components-section'); 
+                    compSection.classList.remove('hidden');
+                    setTimeout(() => compSection.classList.remove('opacity-0'), 50);
+                    
+                    const compContainer = document.getElementById('info-components'); compContainer.innerHTML = '';
+                    window.currentCharData.components.forEach((comp, idx) => {
+                        compContainer.innerHTML += `<span class="text-4xl component-block">${comp}</span>`;
+                        if(idx < window.currentCharData.components.length - 1) compContainer.innerHTML += `<span class="text-3xl text-indigo-300 font-black px-2">+</span>`;
+                    });
+                    document.getElementById('char-hint-box').classList.remove('hidden');
+
+                    if(window.currentCharData.twinGame) { window.renderTwinGame(window.currentCharData.twinGame); }
+                }
+            } else {
+                window.playSound('wrong'); btn.classList.add('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600');
+                setTimeout(() => btn.classList.remove('shake'), 400);
+            }
+        };
+
+        window.renderTwinGame = function(twinData) {
+            const container = document.getElementById('twin-buttons-container');
+            const explanation = document.getElementById('twin-explanation');
+            const section = document.getElementById('twins-section');
+            const pChar = window.userProgress[window.currentWordIndex].chars[window.currentCharIndex];
+            
+            explanation.classList.add('hidden'); container.innerHTML = '';
+            let options = [twinData.correct, twinData.wrong].sort(() => Math.random() - 0.5);
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                
+                if (pChar.twin) {
+                    if (opt === twinData.correct) {
+                        btn.className = "twin-btn w-32 text-7xl kaishu border-[6px] border-emerald-500 bg-emerald-50 text-emerald-800 rounded-3xl shadow-sm flex items-center justify-center cursor-default";
+                    } else {
+                        btn.className = "twin-btn w-32 text-7xl kaishu border-[6px] border-rose-200 bg-white text-slate-700 rounded-3xl shadow-sm flex items-center justify-center opacity-50 pointer-events-none";
+                    }
+                } else {
+                    btn.className = "twin-btn w-32 text-7xl kaishu border-[6px] border-rose-200 bg-white rounded-3xl text-slate-700 shadow-sm focus:outline-none flex items-center justify-center";
+                    btn.onclick = () => window.checkTwinGame(opt, twinData.correct, twinData.diff, btn);
+                }
+                container.appendChild(btn);
+            });
+            
+            if (pChar.twin) {
+                explanation.innerHTML = `<span class="text-2xl">👀</span> <span class="flex-1">${twinData.diff}</span>`;
+                explanation.classList.remove('hidden');
+            }
+            section.classList.remove('hidden'); section.classList.add('fade-in-up');
+        };
+
+        window.checkTwinGame = function(selected, correct, diffText, btnElem) {
+            const explanation = document.getElementById('twin-explanation');
+            if(selected === correct) {
+                if (window.completeTask('twin', 3, window.currentCharIndex)) {
+                    window.playSound('correct');
+                    btnElem.classList.add('correct');
+                    Array.from(btnElem.parentElement.children).forEach(c => { if(c !== btnElem) { c.classList.add('wrong'); } });
+                    explanation.innerHTML = `<span class="text-2xl">👀</span> <span class="flex-1">${diffText}</span>`;
+                    explanation.classList.remove('hidden'); explanation.classList.add('pop');
+                }
+            } else {
+                window.playSound('wrong'); btnElem.classList.add('wrong', 'shake');
+                setTimeout(() => btnElem.classList.remove('shake'), 400);
+            }
+        };
+
+        window.playAnimation = function() { if(window.writer) window.writer.animateCharacter(); };
+        window.startQuiz = function() {
+            if(!window.writer) return; window.playSound('pop');
+            window.writer.quiz({
+                onMistake: function() { window.playSound('wrong'); }, onCorrectStroke: function() { window.playSound('pop'); },
+                onComplete: function() { 
+                    if (window.completeTask('write', 2, window.currentCharIndex)) {
+                        window.playSound('correct'); 
+                        const quizBtn = document.getElementById('quiz-btn');
+                        quizBtn.innerHTML = '✅ 已完成';
+                        quizBtn.className = 'flex-1 py-3 bg-emerald-500 text-white rounded-lg font-bold text-base md:text-lg cursor-default';
+                        quizBtn.onclick = null;
+                    }
+                }
+            });
+        };
+
+        window.renderSecretGuide = function() {
+            const secret = window.currentWordData.secret;
+            const blockDisp = document.getElementById('block-combine-display'); blockDisp.innerHTML = '';
+            secret.blocks.forEach((char, idx) => {
+                blockDisp.innerHTML += `<span class="bg-rose-500 text-white px-3 py-1 rounded shadow-sm">${char}</span>`;
+                if(idx < secret.blocks.length - 1) blockDisp.innerHTML += `<span class="text-slate-400">+</span>`;
+            });
+            blockDisp.innerHTML += `<span class="text-slate-400">=</span><span class="text-slate-800">${window.currentWordData.word}</span>`;
+
+            document.getElementById('formula-pattern').textContent = secret.formula.pattern;
+            document.getElementById('formula-example').textContent = secret.formula.example;
+            document.getElementById('minefield-wrong').textContent = secret.minefield.wrong;
+            document.getElementById('minefield-reason').textContent = secret.minefield.reason;
+        };
+
+        window.playBlockTTS = function(e) {
+            const secret = window.currentWordData.secret;
+            const text = `把字當積木拼：${secret.blocks.join('加')}等於${window.currentWordData.word}。`;
+            window.speakText(text, e);
+        };
+
+        window.playFormulaTTS = function(e) {
+            const secret = window.currentWordData.secret;
+            const text = `百搭公式：${secret.formula.pattern}。${secret.formula.example}`;
+            window.speakText(text, e);
+        };
+
+        window.playMinefieldTTS = function(e) {
+            const secret = window.currentWordData.secret;
+            const text = `地雷區防錯：不要說 ${secret.minefield.wrong}。${secret.minefield.reason}`;
+            window.speakText(text, e);
+        };
+
+        window.initSemanticGames = function() {
+            const sg = window.currentWordData.semanticGames;
+            const p = window.userProgress[window.currentWordIndex];
+            
+            // Synonym
+            document.getElementById('synonym-q').textContent = `哪一個是「${window.currentWordData.word}」的好朋友（近義詞）？`;
+            const synOptContainer = document.getElementById('synonym-options'); synOptContainer.innerHTML = '';
+            let synOpts = [...sg.synonym.options].sort(() => Math.random() - 0.5);
+            synOpts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt; 
+                if (p.synonym) {
+                    if (opt === sg.synonym.correct) {
+                        btn.className = "px-4 py-2 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md flex-1 cursor-default";
+                    } else {
+                        btn.className = "px-4 py-2 bg-white border border-indigo-200 text-indigo-700 font-bold text-lg rounded-lg flex-1 opacity-30 pointer-events-none";
+                    }
+                } else {
+                    btn.className = "px-4 py-2 bg-white border border-indigo-200 text-indigo-700 font-bold text-lg rounded-lg shadow-sm hover:bg-indigo-50 transition-all flex-1 focus:outline-none";
+                    btn.onclick = () => window.checkSynonym(opt, sg.synonym.correct, btn);
+                }
+                synOptContainer.appendChild(btn);
+            });
+            const sMsg = document.getElementById('synonym-msg');
+            if (p.synonym) { sMsg.textContent = "✅ 已完成"; sMsg.className = "mt-3 text-center font-bold text-emerald-600"; sMsg.style.opacity = '1'; }
+            else { sMsg.style.opacity = '0'; }
+
+            // Context 
+            document.getElementById('context-q').textContent = `哪一個情況是「${window.currentWordData.word}」？`;
+            const ctxOptContainer = document.getElementById('context-options'); ctxOptContainer.innerHTML = '';
+            let ctxObjs = sg.context.options.map((opt, idx) => ({...opt, isCorrect: idx === sg.context.correctIndex}));
+            ctxObjs.sort(() => Math.random() - 0.5);
+            ctxObjs.forEach(obj => {
+                const btn = document.createElement('button');
+                if (p.context) {
+                    if (obj.isCorrect) {
+                        btn.className = "flex items-center justify-between px-4 py-3 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md w-full text-left cursor-default";
+                    } else {
+                        btn.className = "flex items-center justify-between px-4 py-3 bg-white border border-teal-200 text-teal-800 font-bold text-lg rounded-lg w-full text-left opacity-30 pointer-events-none";
+                    }
+                } else {
+                    btn.className = "flex items-center justify-between px-4 py-3 bg-white border border-teal-200 text-teal-800 font-bold text-lg rounded-lg shadow-sm hover:bg-teal-50 transition-all w-full text-left focus:outline-none";
+                    btn.onclick = () => window.checkContext(obj.isCorrect, btn);
+                }
+                btn.innerHTML = `<span>${obj.text}</span><span class="text-2xl ml-2">${obj.emoji}</span>`;
+                ctxOptContainer.appendChild(btn);
+            });
+            const cMsg = document.getElementById('context-msg');
+            if (p.context) { cMsg.textContent = "✅ 已完成"; cMsg.className = "mt-3 text-center font-bold text-emerald-600"; cMsg.style.opacity = '1'; }
+            else { cMsg.style.opacity = '0'; }
+        };
+
+        window.checkSynonym = function(selected, correct, btnElem) {
+            const msg = document.getElementById('synonym-msg');
+            if(selected === correct) {
+                if (window.completeTask('synonym', 3)) {
+                    window.playSound('correct'); 
+                    btnElem.className = "px-4 py-2 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md flex-1 focus:outline-none";
+                    Array.from(btnElem.parentElement.children).forEach(c => { if(c !== btnElem) c.style.opacity = '0.3'; c.style.pointerEvents = 'none'; });
+                    msg.textContent = "🎉 答對了！他們是好朋友！"; msg.className = "mt-3 text-center font-bold text-emerald-600 pop"; msg.style.opacity = '1';
+                }
+            } else {
+                window.playSound('wrong'); btnElem.classList.add('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600');
+                setTimeout(() => btnElem.classList.remove('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600'), 400);
+            }
+        };
+
+        window.checkContext = function(isCorrect, btnElem) {
+            const msg = document.getElementById('context-msg');
+            if(isCorrect) {
+                if (window.completeTask('context', 3)) {
+                    window.playSound('correct'); 
+                    btnElem.className = "flex items-center justify-between px-4 py-3 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md w-full text-left focus:outline-none";
+                    Array.from(btnElem.parentElement.children).forEach(c => { if(c !== btnElem) c.style.opacity = '0.3'; c.style.pointerEvents = 'none'; });
+                    msg.textContent = "🎉 觀察力真好，答對了！"; msg.className = "mt-3 text-center font-bold text-emerald-600 pop"; msg.style.opacity = '1';
+                }
+            } else {
+                window.playSound('wrong'); btnElem.classList.add('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600');
+                setTimeout(() => btnElem.classList.remove('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600'), 400);
+            }
+        };
+
+        // --- Fill in & Unscramble ---
+        window.initSentenceGames = function() {
+            window.unscrambleAttempts = 0;
+            const targetWords = window.currentWordData.sentenceUnscramble;
+            window.shuffledWords = [...targetWords].sort(() => Math.random() - 0.5);
+            window.unscrambleSlots = new Array(targetWords.length).fill(null);
+            window.validatedSlots = new Array(targetWords.length).fill(false);
+            
+            const p = window.userProgress[window.currentWordIndex];
+
+            // 預載入重組答案
+            if (p.unscramble) {
+                let availableIndices = window.shuffledWords.map((w, i) => i);
+                for (let i = 0; i < targetWords.length; i++) {
+                    let found = availableIndices.find(idx => window.shuffledWords[idx] === targetWords[i]);
+                    window.unscrambleSlots[i] = found;
+                    window.validatedSlots[i] = true;
+                    availableIndices = availableIndices.filter(idx => idx !== found);
+                }
+                document.getElementById('unscramble-reset-btn').style.display = 'none';
+                document.getElementById('unscramble-submit-btn').style.display = 'none';
+                const uMsg = document.getElementById('unscramble-msg');
+                uMsg.textContent = "✅ 已完成"; uMsg.className = "mt-3 text-center font-bold text-emerald-600"; uMsg.style.opacity = '1';
+            } else {
+                document.getElementById('unscramble-reset-btn').style.display = 'block';
+                document.getElementById('unscramble-submit-btn').style.display = 'block';
+                document.getElementById('unscramble-msg').style.opacity = '0';
+            }
+
+            window.renderUnscramble();
+            window.renderFillInGame();
+        };
+
+        window.renderFillInGame = function() {
+            const fillData = window.currentWordData.fillInGame;
+            const display = document.getElementById('fill-in-sentence-display');
+            const optionsContainer = document.getElementById('fill-in-options');
+            const msg = document.getElementById('fill-in-msg');
+            const p = window.userProgress[window.currentWordIndex];
+
+            let sentenceHTML;
+            if (p.fillin) {
+                sentenceHTML = fillData.sentence.replace('____', `<span class="inline-block px-2 text-emerald-700 bg-emerald-50 border-b-2 border-emerald-500 font-black mx-1 align-bottom rounded-t-sm text-center">${fillData.correct}</span>`);
+            } else {
+                sentenceHTML = fillData.sentence.replace('____', '<span class="inline-block w-28 h-8 border-b-2 border-indigo-400 mx-1 align-bottom bg-white rounded-t-sm" id="fill-in-blank"></span>');
+            }
+            
+            display.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <p class="flex-1">${sentenceHTML}</p>
+                    <button onclick="window.speakText('${fillData.sentence.replace('____', p.fillin ? fillData.correct : '什麼')}', event)" class="tts-btn flex-shrink-0 w-10 h-10 rounded-full bg-slate-200 text-slate-600 shadow-sm flex justify-center items-center text-lg">🗣️</button>
+                </div>`;
+
+            optionsContainer.innerHTML = '';
+            let options = [...fillData.options].sort(() => Math.random() - 0.5);
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt; 
+                if (p.fillin) {
+                    if (opt === fillData.correct) {
+                        btn.className = "px-5 py-2 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md cursor-default";
+                    } else {
+                        btn.className = "px-5 py-2 bg-white border border-slate-300 text-slate-700 font-bold text-lg rounded-lg opacity-30 pointer-events-none";
+                    }
+                } else {
+                    btn.className = "px-5 py-2 bg-white border border-slate-300 text-slate-700 font-bold text-lg rounded-lg shadow-sm hover:bg-slate-100 transition-all active:scale-95 focus:outline-none";
+                    btn.onclick = () => window.checkFillIn(opt, fillData.correct, btn);
+                }
+                optionsContainer.appendChild(btn);
+            });
+
+            if (p.fillin) { msg.textContent = "✅ 已完成"; msg.className = "mt-4 text-center font-bold text-emerald-600"; msg.style.opacity = '1'; }
+            else { msg.style.opacity = '0'; }
+        };
+
+        window.checkFillIn = function(selected, correct, btnElem) {
+            const msg = document.getElementById('fill-in-msg'); const blank = document.getElementById('fill-in-blank');
+            if (selected === correct) {
+                if (window.completeTask('fillin', 5)) {
+                    window.playSound('correct'); 
+                    blank.className = "inline-block px-2 text-emerald-700 bg-emerald-50 border-b-2 border-emerald-500 font-black mx-1 align-bottom rounded-t-sm pop text-center";
+                    blank.textContent = selected;
+                    for(let b of btnElem.parentElement.children) { b.style.pointerEvents = 'none'; b.className = b === btnElem ? "px-5 py-2 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md" : "px-5 py-2 bg-white border border-slate-300 text-slate-700 font-bold text-lg rounded-lg opacity-30"; }
+                    msg.textContent = "🎉 句子通順，答對了！"; msg.className = "mt-4 text-center font-bold text-emerald-600 pop"; msg.style.opacity = '1';
+                }
+            } else {
+                window.playSound('wrong'); btnElem.classList.add('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600');
+                msg.textContent = "Oops! 這個詞不太適合喔。"; msg.className = "mt-4 text-center font-bold text-rose-500"; msg.style.opacity = '1';
+                setTimeout(() => { btnElem.classList.remove('shake', 'bg-rose-50', 'border-rose-400', 'text-rose-600'); msg.style.opacity = '0'; }, 1500);
+            }
+        };
+
+        // --- 拖拉方格版 邏輯重組 ---
+        window.handleDragStart = function(e, poolIdx) {
+            e.dataTransfer.setData('text/plain', poolIdx);
+        };
+        window.allowDrop = function(e) { e.preventDefault(); };
+        window.handleDrop = function(e, slotIdx) {
+            e.preventDefault();
+            const poolIdx = parseInt(e.dataTransfer.getData('text/plain'));
+            if (!isNaN(poolIdx) && !window.validatedSlots[slotIdx]) {
+                window.playSound('pop');
+                if(window.unscrambleSlots[slotIdx] !== null) window.unscrambleSlots[slotIdx] = null;
+                const existingSlotIndex = window.unscrambleSlots.indexOf(poolIdx);
+                if(existingSlotIndex !== -1) window.unscrambleSlots[existingSlotIndex] = null;
+                window.unscrambleSlots[slotIdx] = poolIdx;
+                if (!window.userProgress[window.currentWordIndex].unscramble) {
+                    document.getElementById('unscramble-msg').style.opacity = '0';
+                }
+                window.renderUnscramble();
+            }
+        };
+
+        window.renderUnscramble = function() {
+            const pool = document.getElementById('word-pool'); 
+            const drop = document.getElementById('drop-zone');
+            pool.innerHTML = ''; drop.innerHTML = '';
+            const targetWords = window.currentWordData.sentenceUnscramble;
+            const p = window.userProgress[window.currentWordIndex];
+
+            for (let i = 0; i < targetWords.length; i++) {
+                const slotBox = document.createElement('div');
+                slotBox.className = `min-w-[40px] md:min-w-[60px] h-12 md:h-14 rounded-lg border-2 border-dashed border-slate-300 flex items-center justify-center bg-slate-50 relative transition-all px-2 slot-box`;
+                
+                if (!p.unscramble) {
+                    slotBox.ondragover = window.allowDrop;
+                    slotBox.ondrop = (e) => window.handleDrop(e, i);
+                }
+                
+                const wordIdx = window.unscrambleSlots[i];
+                if (wordIdx !== null && wordIdx !== undefined) {
+                    const wordStr = window.shuffledWords[wordIdx];
+                    const block = document.createElement('div');
+                    
+                    if (window.validatedSlots[i] || p.unscramble) {
+                        block.className = "absolute inset-0 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md flex items-center justify-center cursor-default";
+                    } else {
+                        block.className = "absolute inset-0 bg-indigo-500 border border-indigo-600 text-white font-bold text-lg rounded-lg shadow-md flex items-center justify-center cursor-pointer pop hover:bg-indigo-600 transition-colors word-block";
+                        block.onclick = () => window.removeWordFromSlot(i);
+                        block.draggable = true;
+                        block.ondragstart = (e) => { window.handleDragStart(e, wordIdx); setTimeout(() => window.removeWordFromSlot(i), 10); };
+                    }
+                    block.id = `slot-block-${i}`;
+                    block.textContent = wordStr;
+                    slotBox.appendChild(block);
+                    slotBox.classList.remove('border-dashed', 'border-slate-300', 'bg-slate-50');
+                    slotBox.classList.add('border-transparent', 'bg-transparent');
+                } else {
+                    slotBox.innerHTML = `<span class="text-slate-300 font-bold">${i + 1}</span>`;
+                }
+                drop.appendChild(slotBox);
+            }
+
+            if (!p.unscramble) {
+                window.shuffledWords.forEach((word, idx) => {
+                    const isUsed = window.unscrambleSlots.includes(idx);
+                    const btn = document.createElement('div');
+                    btn.className = `word-block px-4 py-2 bg-white border border-slate-300 text-slate-700 font-bold text-lg rounded-lg shadow-sm ${isUsed ? 'opacity-0 pointer-events-none transform scale-50' : 'hover:bg-slate-50'}`;
+                    btn.textContent = word; 
+                    if(!isUsed) {
+                        btn.draggable = true;
+                        btn.ondragstart = (e) => window.handleDragStart(e, idx);
+                        btn.onclick = () => window.selectWordForSentence(idx);
+                    }
+                    pool.appendChild(btn);
+                });
+            }
+        };
+
+        window.selectWordForSentence = function(poolIdx) {
+            window.playSound('pop');
+            const emptySlotIdx = window.unscrambleSlots.indexOf(null);
+            if(emptySlotIdx !== -1) {
+                window.unscrambleSlots[emptySlotIdx] = poolIdx;
+                document.getElementById('unscramble-msg').style.opacity = '0';
+                window.renderUnscramble();
+            }
+        };
+
+        window.removeWordFromSlot = function(slotIdx) {
+            window.playSound('pop');
+            if(!window.validatedSlots[slotIdx]) {
+                window.unscrambleSlots[slotIdx] = null;
+                document.getElementById('unscramble-msg').style.opacity = '0';
+                window.renderUnscramble();
+            }
+        };
+
+        window.resetUnscramble = function() { 
+            window.playSound('pop'); 
+            const targetWords = window.currentWordData.sentenceUnscramble;
+            window.unscrambleSlots = new Array(targetWords.length).fill(null);
+            window.validatedSlots = new Array(targetWords.length).fill(false);
+            document.getElementById('unscramble-msg').style.opacity = '0';
+            window.renderUnscramble(); 
+        };
+
+        window.checkUnscramble = function() {
+            const targetWords = window.currentWordData.sentenceUnscramble;
+            const msg = document.getElementById('unscramble-msg');
+
+            if (window.unscrambleSlots.includes(null)) {
+                window.playSound('wrong');
+                msg.textContent = "💡 請把所有方格都填滿喔！"; msg.className = "mt-3 text-center font-bold text-amber-500 pop"; msg.style.opacity = '1';
+                setTimeout(() => { msg.style.opacity = '0'; }, 2000);
+                return;
+            }
+            
+            let allCorrect = true;
+            let anyWrong = false;
+
+            for (let i = 0; i < targetWords.length; i++) {
+                if (window.validatedSlots[i]) continue;
+                const wordIdx = window.unscrambleSlots[i];
+                const wordStr = window.shuffledWords[wordIdx];
+                const block = document.getElementById(`slot-block-${i}`);
+
+                if (wordStr === targetWords[i]) {
+                    window.validatedSlots[i] = true;
+                    if(block) {
+                        block.className = "absolute inset-0 bg-emerald-500 border border-emerald-600 text-white font-bold text-lg rounded-lg shadow-md flex items-center justify-center pop cursor-default";
+                        block.onclick = null; block.draggable = false;
+                    }
+                } else {
+                    allCorrect = false; anyWrong = true;
+                    if(block) {
+                        block.className = "absolute inset-0 bg-rose-500 border border-rose-600 text-white font-bold text-lg rounded-lg shadow-md flex items-center justify-center shake word-block cursor-pointer";
+                    }
+                }
+            }
+            
+            if (allCorrect) {
+                if (window.completeTask('unscramble', 5)) {
+                    window.playSound('correct'); 
+                    msg.textContent = "🎉 恭喜你排對了！句子非常通順！"; 
+                    msg.className = "mt-3 text-center font-bold text-emerald-600 pop"; msg.style.opacity = '1';
+                    document.getElementById('unscramble-reset-btn').style.display = 'none';
+                    document.getElementById('unscramble-submit-btn').style.display = 'none';
+                }
+            } else if (anyWrong) {
+                window.playSound('wrong'); window.unscrambleAttempts++;
+                let hintText = "Oops! 紅色的方塊放錯位置了，再試試看！";
+                if(window.unscrambleAttempts >= 2) {
+                    for(let i=0; i<targetWords.length; i++) {
+                        if(!window.validatedSlots[i]) {
+                            hintText = `💡 提示：第 ${i+1} 個格應該放入「<span class="text-indigo-600 font-black border-b-2 border-indigo-400">${targetWords[i]}</span>」！`;
+                            break;
+                        }
+                    }
+                }
+                msg.innerHTML = hintText; msg.className = "mt-3 text-center font-bold text-rose-500 shake"; msg.style.opacity = '1';
+                setTimeout(() => {
+                    for(let i=0; i<targetWords.length; i++) { if(!window.validatedSlots[i]) window.unscrambleSlots[i] = null; }
+                    window.renderUnscramble();
+                }, 1500);
+            }
+        };
+
+        // ==========================================
+        // Modal & Google Apps Script 提交邏輯
+        // ==========================================
+        window.openSubmitModal = function() {
+            window.playSound('pop');
+            document.getElementById('modal-score-display').textContent = window.globalScore;
+            
+            const classInput = document.getElementById('student-class');
+            const numInput = document.getElementById('student-num');
+            const nameInput = document.getElementById('student-name');
+            
+            if (classInput.value === 'undefined') classInput.value = '';
+            if (numInput.value === 'undefined') numInput.value = '';
+            if (nameInput.value === 'undefined') nameInput.value = '';
+
+            document.getElementById('submit-modal').classList.remove('hidden');
+        };
+
+        window.closeSubmitModal = function() {
+            window.playSound('pop');
+            document.getElementById('submit-modal').classList.add('hidden');
+        };
+
+        window.submitData = function() {
+            const sClass = document.getElementById('student-class').value.trim();
+            const sNum = document.getElementById('student-num').value.trim();
+            const sName = document.getElementById('student-name').value.trim();
+            
+            if(!sClass || !sNum || !sName) {
+                window.playSound('wrong');
+                alert("請填寫完整的 班別、學號 與 姓名！");
+                return;
+            }
+            
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = '⏳ 傳送中...';
+            btn.disabled = true;
+            window.playSound('pop');
+
+            const GAS_URL = "https://script.google.com/macros/s/AKfycbzMSrG9ZwzDDlKnVS-iYz3L39-q66Zh1Lqy0TVYp-GN3q-GBUsHb883QYI1lNcBqc-p/exec"; 
+            
+            const payload = {
+                timestamp: new Date().toLocaleString('zh-HK', {timeZone: 'Asia/Hong_Kong'}),
+                assignment: "中二單元一 回家 字詞",
+                class: sClass,
+                number: sNum,
+                name: sName,
+                score: window.globalScore,
+                maxScore: window.maxScore
+            };
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                window.playSound('correct');
+                btn.innerHTML = '✅ 遞交成功！';
+                btn.classList.replace('bg-indigo-600', 'bg-emerald-500');
+                btn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-600');
+                setTimeout(() => {
+                    window.closeSubmitModal();
+                    btn.innerHTML = '📤 確認遞交';
+                    btn.disabled = false;
+                    btn.classList.replace('bg-emerald-500', 'bg-indigo-600');
+                    btn.classList.replace('hover:bg-emerald-600', 'hover:bg-indigo-700');
+                }, 2000);
+            }).catch(err => {
+                console.error(err);
+                window.playSound('wrong');
+                alert("傳送失敗，請檢查網路連線或稍後再試。");
+                btn.innerHTML = '📤 確認遞交';
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
